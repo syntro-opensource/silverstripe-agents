@@ -34,7 +34,7 @@
     "scripts": {
         "phpcs": "../../bin/phpcs src/ tests/php/",
         "phpcbf": "../../bin/phpcbf src/ tests/php/",
-        "phpstan": "../../bin/phpstan analyse src/ --memory-limit=1G -c phpstan-dev.neon -a ../../symbiote/silverstripe-phpstan/bootstrap.php --no-ansi --level 4",
+        "phpstan": "../../bin/phpstan analyse --memory-limit=1G -l4 -c phpstan.neon src/",
         "phpunit": "../../bin/phpunit",
         "phpunit-flush": "../../bin/phpunit . '' flush=1"
     },
