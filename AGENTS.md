@@ -1,5 +1,12 @@
 
 
+## PHP checks
+
+Run PHP checks from the module checkout with `npm run phpstan`, `npm run phpcs`,
+`npm run phpcbf`, or `npm run phpunit`. These npm scripts execute the tools through
+`ssdev exec` in the Silverstripe installation; start the environment with `ssdev up`
+before running them. `phpcbf` applies automatic formatting fixes.
+
 ## Agent skills
 
 ### Issue tracker

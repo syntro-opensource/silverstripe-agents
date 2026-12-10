@@ -2,7 +2,11 @@
   "scripts": {
     "release": "git fetch && git-chglog -o CHANGELOG.md $([[ ! -z $npm_config_next ]] && echo \"--next-tag $npm_config_next\" )",
     "watch": "webpack --watch --mode development",
-    "build": "webpack --mode production"
+    "build": "webpack --mode production",
+    "phpstan": "ssdev exec -- vendor/bin/phpstan analyse /workspace/module/src --memory-limit=1G --level=4 --configuration=/workspace/module/phpstan.neon --no-ansi",
+    "phpcs": "ssdev exec -- vendor/bin/phpcs --standard=/workspace/module/phpcs.xml /workspace/module/src",
+    "phpcbf": "ssdev exec -- vendor/bin/phpcbf --standard=/workspace/module/phpcs.xml /workspace/module/src",
+    "phpunit": "ssdev exec -- vendor/bin/phpunit --configuration /workspace/module/phpunit.xml /workspace/module/tests"
   },
   "name": "silverstripe-module",
   "description": "Silverstripe module",
@@ -14,7 +18,12 @@
   "ssdev": {
     "image-host": "syntrocontainer/silverstripe-dev:8.4-apache",
     "mode": "module",
-    "module-app": "development/app"
+    "module-app": "development/app",
+    "module-deps": {
+        "squizlabs/php_codesniffer": "^3.0",
+        "cambis/silverstan": "^2.0",
+        "phpunit/phpunit": "^11"
+    }
   },
   "dependencies": {
     "@syntro-opensource/browserslist-config-base": "^1.0.0",
