@@ -11,18 +11,7 @@
 A Silverstripe module for building AI agents that assist website visitors, with a built-in CMS agent for managing and editing content.
 
 ## Introduction
-Creating forms compatible with the [Bootstrap CSS framework](https://getbootstrap.com)
-using the provided form fields by Silverstripe is not an easy thing to do.
-Silverstripes' internally used form fields are not intended to be frontend
-fields in the first place, meaning the framework is very opinionated about how
-these fields are rendered in the admin UI and imposes these standards for frontend
-fields. These standards however are not very compatible with Bootstrap, especially
-Bootstrap v5.
-
-To counter this, this module introduces a new set of fields, which behave like
-the originals, but render in a bootstrap compatible way. They also add a separate
-`holderClasses` attribute, which allows the easy formatting of forms using
-spacing classes.
+TBD
 
 ## Installation
 To install this module, run the following command:

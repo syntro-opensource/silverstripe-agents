@@ -1,5 +1,6 @@
 /node_modules/
-/development/
+/development/app/*
+!/development/app/_config.php
 /vendor/
 .DS_Store
 /_resources
