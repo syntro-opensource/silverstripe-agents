@@ -41,9 +41,20 @@
         "phpunit-flush": "../../bin/phpunit . '' flush=1"
     },
     "extra": {
+        "expose": [
+            "client/dist"
+        ],
         "branch-alias": {
             "dev-6": "6.x-dev"
         }
+    },
+    "archive": {
+        "exclude": [
+            "/node_modules/",
+            "/vendor/",
+            "/development/",
+            "/client/dist/**/*.map"
+        ]
     },
     "config": {
         "allow-plugins": {
