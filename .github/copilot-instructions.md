@@ -10,12 +10,11 @@ Documentation is necessary, both for Using and developing this Model. `silverstr
 the `README.md` file:
 
 | Folder             | Use                                                                                                                                                                                                                            |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+|--------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `/docs/developer/` | This documentation is intended for human readers. It is supposed to describe how to use this module in a project. It **must** be well structured, easy to understand and focused on the important information for a developer. |
 | `/docs/agents/`    | This documentation directory is intended to store information about the module and its workings for other agents to continue development. Information here can be densely packed, but should be split into files by topic.     |
 | `/README.md`       | This document is the first contact with this module for everyone. It should be treated as such and concisely list features, quick setup instructions and Links to the developer documentation.                                 |
 
-When working on this module, 
 
 ## Development Environment
 
@@ -27,19 +26,29 @@ The port can be chosen random. Use `ssdev ports` in the project root to find out
 used. The admin username:password combination is `admin`:`admin`.
 
 ### Running commands
-Commands concerning Silverstripe, composer and php tests **must** run via `ssdev exec -- ...`.
+Commands concerning Silverstripe, composer and php tests **must** run via 
+```bash
+ssdev exec -- ... #or
+ssdev run -- ...
+```
 Commands using `ssdev exec --` and `ssdev run --` run in the root of the Silverstripe installation, 
 not in the project root.
 
 ### Test Suites
-You must run PHP checks from the module with `npm run phpstan`, `npm run phpcs`,
-`npm run phpcbf`, or `npm run phpunit`. These npm scripts execute the tools through
+You must run PHP checks from the module with: 
+```bash
+npm run phpstan
+npm run phpcs
+npm run phpcbf
+npm run phpunit
+``` 
+These npm scripts execute the tools through
 `ssdev exec` in the Silverstripe installation; start the environment with `ssdev up`
 before running them. `phpcbf` applies automatic formatting fixes.
 
 ### Updating Module requirements
 
-Module requirements can be managed using `ssdev exec -- composer -d="/workspace/module/"`.
+Module requirements must be managed using `ssdev exec -- composer -d="/workspace/module/"`.
 
 ssdev will automatically install any requirements defined under the `require`-key in the `composer.json`
 file. If additional modules from `require-dev` are needed for development, add them to the 
@@ -50,6 +59,13 @@ run `ssdev update-module-deps`
 To add any code or config to the silverstripe installation in the container for development, place the 
 files under `/development/app/...` directory. These files are never committed to the repository.
 
+### Working with Frontend Code
+Frontend code is created in bundles under `/client/src` and bundled using webpack. The packages are defined in
+`webpack.config.js`. After changes to the source, run
+```bash
+npm run build
+```
+to update the frontend assets.
 
 ## Coding Conventions
 
